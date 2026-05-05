@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BioTrazo 035 | Cumple la NOM-035 con senderismo terapéutico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #2d3e40;
+            line-height: 1.5;
+            background-color: #F8F9FA;
+        }
+
+        h1, h2, h3, .cta-button, .nav-links {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Botones */
+        .btn-primary {
+            background-color: #E76F51;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(231, 111, 81, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #c05a3f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(231, 111, 81, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #1E5631;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid #1E5631;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1E5631;
+            color: white;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1E5631;
+        }
+
+        .logo span {
+            color: #2C7DA0;
+            font-weight: 500;
+        }
+
+        .cta-header a {
+            background-color: #E76F51;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(30, 86, 49, 0.75), rgba(44, 125, 160, 0.7)), url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-weight: 400;
+        }
+
+        /* Logos sección */
+        .logos {
+            background-color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .logos-flex {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .logo-item {
+            font-size: 0.9rem;
+            color: #5A6B6F;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Secciones comunes */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1E5631;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5A6B6F;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: #2C7DA0;
+            margin-bottom: 20px;
+        }
+
+        .beneficios-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .beneficio-item {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .beneficio-item i {
+            font-size: 2rem;
+            color: #E76F51;
+        }
+
+        /* Mockup informe */
+        .informe-mockup {
+            background: #eef2f3;
+            border-radius: 24px;
+            padding: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .mockup-img {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .mockup-img i {
+            font-size: 4rem;
+            color: #1E5631;
+        }
+
+        /* Paquetes */
+        .paquetes {
+            background-color: #ffffff;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid #e0e7e6;
+            transition: all 0.2s;
+        }
+
+        .pricing-card.featured {
+            border-top: 5px solid #E76F51;
+            transform: scale(1.02);
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            margin-bottom: 16px;
+            border-radius: 16px;
+            padding: 0 20px;
+            cursor: pointer;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-bottom: 0;
+            color: #5A6B6F;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+            padding-bottom: 20px;
+        }
+
+        /* Formulario */
+        .form-section {
+            background: linear-gradient(135deg, #1E5631 0%, #2C7DA0 100%);
+            color: white;
+            border-radius: 32px;
+            margin: 40px auto;
+            padding: 50px 30px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 14px 18px;
+            border-radius: 30px;
+            border: none;
+            font-family: inherit;
+        }
+
+        .contact-form button {
+            background-color: #E76F51;
+            border: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #1E2F2D;
+            color: #bbb;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .btn-primary, .btn-secondary { padding: 10px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo" style="display:flex; align-items:center; gap:12px;">
+            <img src="logo.png" alt="Coahuila AdvenTours" style="height:105px; width:auto;">
+            <h1>BioTrazo <span>035</span></h1>
+        </div>
+        <div class="cta-header">
+            <a href="https://wa.me/528441755146?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20BioTrazo%20035" target="_blank" rel="noopener">📋 Solicitar información</a>
+        </div>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <h1>Convierte la naturaleza en tu mejor aliada<br> para cumplir la NOM-035</h1>
+        <p class="tagline">Prevenimos riesgos psicosociales a través de experiencias de senderismo terapéutico. Entregamos informe con valor normativo.</p>
+        <a href="https://wa.me/528441755146?text=Hola%2C%20quiero%20cotizar%20una%20experiencia%20BioTrazo%20035" target="_blank" rel="noopener" class="btn-primary">👉 Cotiza tu experiencia</a>
+        <p style="margin-top: 24px; font-size: 0.9rem; opacity: 0.9;">🔹 Sin costo adicional por diagnóstico inicial</p>
+    </div>
+</section>
+
+<!-- Logos de confianza (ejemplo) -->
+<div class="logos">
+    <div class="container logos-flex">
+        <div class="logo-item">✅ Alineado a NOM-035 STPS</div>
+        <div class="logo-item">🌿 Certificación en Primeros Auxilios</div>
+        <div class="logo-item">📊 Reporte de intervención validable</div>
+        <div class="logo-item">🏞️ Guías especializados en dinámicas grupales</div>
+    </div>
+</div>
+
+<!-- Desafío -->
+<section>
+    <div class="container">
+        <h2 class="section-title">El desafío: Riesgos psicosociales en aumento</h2>
+        <p class="section-sub">Estrés, burnout, conflictos y falta de cohesión afectan a más del 60% de los trabajadores. La NOM-035 exige acciones preventivas concretas. Las soluciones tradicionales (charlas o talleres) no generan cambios profundos.</p>
+        <div class="cards-grid">
+            <div class="card"><i class="fas fa-chart-line"></i><h3>Multas elevadas</h3><p>Hasta 50,000 UMAS por incumplimiento de la NOM-035.</p></div>
+            <div class="card"><i class="fas fa-user-friends"></i><h3>Alta rotación</h3><p>Ambientes tóxicos aumentan el ausentismo y la desmotivación.</p></div>
+            <div class="card"><i class="fas fa-brain"></i><h3>Baja productividad</h3><p>El estrés crónico reduce hasta un 40% el rendimiento cognitivo.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Solución BioTrazo 035 -->
+<section style="background-color: #E9F1EF;">
+    <div class="container">
+        <h2 class="section-title">🌱 BioTrazo 035: senderismo con propósito preventivo</h2>
+        <p class="section-sub">No es un paseo. Es una intervención psicosocial en entorno natural, diseñada por expertos y respaldada con evidencia.</p>
+        <div class="cards-grid">
+            <div class="card"><i class="fas fa-clipboard-list"></i><h3>1. Diagnóstico ligero</h3><p>Identificamos los FRPS más relevantes de tu equipo mediante encuesta breve.</p></div>
+            <div class="card"><i class="fas fa-hiking"></i><h3>2. Experiencia inmersiva</h3><p>Senderismo guiado + dinámicas de cohesión, mindfulness y comunicación efectiva.</p></div>
+            <div class="card"><i class="fas fa-file-alt"></i><h3>3. Informe de cumplimiento</h3><p>Documento ejecutivo que acredita la acción preventiva ante la STPS.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Beneficios cuantificables -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Beneficios que impactan a tu organización</h2>
+        <div class="beneficios-list">
+            <div class="beneficio-item"><i class="fas fa-check-circle"></i> <span>Cumples la NOM-035 con acciones reales</span></div>
+            <div class="beneficio-item"><i class="fas fa-charging-station"></i> <span>Reduce hasta un 35% el estrés percibido</span></div>
+            <div class="beneficio-item"><i class="fas fa-handshake"></i> <span>Mejora la cohesión y comunicación en equipos</span></div>
+            <div class="beneficio-item"><i class="fas fa-chart-line"></i> <span>Disminuye el ausentismo por salud mental</span></div>
+            <div class="beneficio-item"><i class="fas fa-leaf"></i> <span>Posiciona a tu empresa como responsable socialmente</span></div>
+            <div class="beneficio-item"><i class="fas fa-file-signature"></i> <span>Evidencia documentada para auditorías internas</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- El informe estrella -->
+<section style="background: #F4F7F6;">
+    <div class="container">
+        <h2 class="section-title">📄 El informe que certifica tu acción preventiva</h2>
+        <div class="informe-mockup">
+            <div class="mockup-img">
+                <i class="fas fa-file-pdf" style="font-size: 5rem; color:#E76F51;"></i>
+                <p><strong>Informe BioTrazo 035</strong><br>Fecha, participantes, FRPS abordados, dinámicas realizadas, resultados cualitativos y recomendaciones.</p>
+            </div>
+            <div style="flex:1">
+                <h3>Tu respaldo ante la STPS</h3>
+                <p>Entregamos un informe ejecutivo que detalla la intervención, los factores de riesgo psicosocial trabajados (estrés, relaciones laborales, sentido de pertenencia) y las evidencias de participación. Úsalo dentro de tu Programa de Intervención de la NOM-035.</p>
+                <a href="https://wa.me/528441755146?text=Hola%2C%20quisiera%20solicitar%20un%20ejemplo%20del%20informe%20BioTrazo%20035" target="_blank" rel="noopener" class="btn-secondary" style="margin-top: 20px; display: inline-block;">Solicitar ejemplo del informe</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Paquetes -->
+<section class="paquetes">
+    <div class="container">
+        <h2 class="section-title">Elige el nivel de intervención</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>BioTrazo Básico</h3>
+                <p class="price" style="font-size: 1.8rem; font-weight:800;">Desde $3,900 MXN</p>
+                <p><i class="fas fa-clock"></i> Media jornada (4 hrs)</p>
+                <ul style="margin-top: 20px; list-style: none;">
+                    <li>✔ Senderismo guiado</li>
+                    <li>✔ Dinámica de apertura/cierre</li>
+                    <li>✔ Informe estándar de cumplimiento</li>
+                    <li>✔ Seguro de responsabilidad civil</li>
+                </ul>
+                <a href="https://wa.me/528441755146?text=Hola%2C%20me%20interesa%20el%20paquete%20BioTrazo%20B%C3%A1sico%2C%20quisiera%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="btn-secondary" style="margin-top: 25px; display: block; text-align: center;">Cotizar</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>BioTrazo Inmersivo</h3>
+                <p class="price" style="font-size: 1.8rem; font-weight:800;">Desde $6,900 MXN</p>
+                <p><i class="fas fa-clock"></i> Jornada completa (7-8 hrs)</p>
+                <ul style="margin-top: 20px; list-style: none;">
+                    <li>✔ Todo lo básico +</li>
+                    <li>✔ Facilitador con perfil psicosocial</li>
+                    <li>✔ Dinámicas grupales personalizadas</li>
+                    <li>✔ Reporte detallado + recomendaciones</li>
+                    <li>✔ Snacks y comida saludable</li>
+                </ul>
+                <a href="https://wa.me/528441755146?text=Hola%2C%20me%20interesa%20el%20paquete%20BioTrazo%20Inmersivo%2C%20quisiera%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="btn-primary" style="margin-top: 25px; display: block; text-align: center;">Más demandado</a>
+            </div>
+            <div class="pricing-card">
+                <h3>BioTrazo Estratégico</h3>
+                <p class="price" style="font-size: 1.8rem; font-weight:800;">Desde $12,900 MXN</p>
+                <p><i class="fas fa-clock"></i> 2 días / 1 noche</p>
+                <ul style="margin-top: 20px; list-style: none;">
+                    <li>✔ Retiro de inmersión total</li>
+                    <li>✔ Alojamiento en glamping básico</li>
+                    <li>✔ Actividades nocturnas (mindfulness, fogata)</li>
+                    <li>✔ Informe ejecutivo con plan de seguimiento</li>
+                    <li>✔ Ideal para mandos medios o directivos</li>
+                </ul>
+                <a href="https://wa.me/528441755146?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20del%20BioTrazo%20Estrat%C3%A9gico" target="_blank" rel="noopener" class="btn-secondary" style="margin-top: 25px; display: block; text-align: center;">Consultar disponibilidad</a>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; color:#5A6B6F;">*Precios por persona, mínimo 8 participantes. Transporte no incluido, cotizar por separado.</p>
+    </div>
+</section>
+
+<!-- Testimonios (placeholder) -->
+<section style="background: #F8F9FA;">
+    <div class="container">
+        <h2 class="section-title">Lo que dicen quienes ya caminaron con nosotros</h2>
+        <div class="cards-grid">
+            <div class="card"><i class="fas fa-quote-left" style="color:#E76F51;"></i><p>"Después del BioTrazo Inmersivo, nuestro equipo mejoró notablemente la comunicación. El informe nos sirvió para la auditoría de la NOM-035."</p><h4>— RH, empresa de tecnología</h4></div>
+            <div class="card"><i class="fas fa-quote-left" style="color:#E76F51;"></i><p>"Los colaboradores regresaron con otra energía. Redujimos el estrés percibido en un 40% medido post-experiencia."</p><h4>— Gerente SST, Manufactura</h4></div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Preguntas frecuentes</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">¿Es solo un paseo? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">No, cada sesión está diseñada con objetivos psicosociales específicos. Contamos con facilitadores entrenados en dinámicas grupales y prevención de FRPS. Al final entregamos un informe de cumplimiento.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">¿Qué garantías de seguridad ofrecen? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Guías certificados en primeros auxilios y RCP, seguro de responsabilidad civil, rutas evaluadas, radios de comunicación y botiquín avanzado.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">¿Cuánto tiempo dura la experiencia? ¿Sacamos al equipo del trabajo? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Ofrecemos medias jornadas (viernes por la tarde) para minimizar impacto. La inversión de tiempo se compensa con mejora en productividad al regresar.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">¿El informe es válido ante la STPS? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Sí, documenta la intervención específica para prevenir FRPS, alineada a la NOM-035. Su área de SST puede integrarlo al expediente de cumplimiento.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Formulario de contacto -->
+<section id="form-contacto" class="form-section">
+    <div class="container">
+        <h2 style="text-align: center; color: white; font-size: 2rem;">¿Listo para prevenir los riesgos psicosociales?</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Solicita una sesión informativa sin compromiso</p>
+        <form class="contact-form" id="whatsapp-form">
+            <input type="text" id="nombre" placeholder="Nombre completo" required>
+            <input type="text" id="empresa" placeholder="Empresa / Cargo" required>
+            <input type="email" id="correo" placeholder="Correo electrónico" required>
+            <input type="tel" id="telefono" placeholder="Teléfono">
+            <textarea id="mensaje" rows="3" placeholder="¿Cuántas personas conforman tu equipo? ¿Qué FRPS te preocupan más?"></textarea>
+            <button type="submit" class="btn-primary">📩 Enviar por WhatsApp → Recibir cotización</button>
+        </form>
+        <p style="text-align: center; font-size: 0.8rem; margin-top: 20px;">Tu información es confidencial. No compartimos datos con terceros.</p>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div style="display:inline-block; background-color:#1E2F2D; border-radius:16px; padding:12px 20px; margin-bottom:16px;">
+            <img src="logo.png" alt="Coahuila AdvenTours" style="height:100px; width:auto; display:block;">
+        </div>
+        <p><strong>BioTrazo 035</strong> – Soluciones experienciales para la NOM-035 STPS</p>
+        <p>📍 Labores 145 Fracc. Hacienda San Rafael, Saltillo, Coahuila. C.P. 25100</p>
+        <p>✉️ <a href="mailto:robertovaldes_2000@hotmail.com" style="color:#bbb;">robertovaldes_2000@hotmail.com</a> &nbsp;|&nbsp; 📱 <a href="https://wa.me/528441755146" target="_blank" rel="noopener" style="color:#bbb;">844 175 5146</a></p>
+        <p>© 2025 BioTrazo 035. Todos los derechos reservados. Aviso de privacidad.</p>
+    </div>
+</footer>
+
+<script>
+    // FAQ acordeón
+    document.querySelectorAll('.faq-item').forEach(item => {
+        const questionDiv = item.querySelector('.faq-question');
+        questionDiv.addEventListener('click', () => {
+            item.classList.toggle('active');
+        });
+    });
+
+    // Formulario → WhatsApp
+    document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombre  = document.getElementById('nombre').value.trim();
+        const empresa = document.getElementById('empresa').value.trim();
+        const correo  = document.getElementById('correo').value.trim();
+        const telefono = document.getElementById('telefono').value.trim();
+        const mensaje = document.getElementById('mensaje').value.trim();
+        const texto = `Hola, me interesa BioTrazo 035.%0ANombre: ${encodeURIComponent(nombre)}%0AEmpresa/Cargo: ${encodeURIComponent(empresa)}%0ACorreo: ${encodeURIComponent(correo)}%0ATel%C3%A9fono: ${encodeURIComponent(telefono)}%0AMensaje: ${encodeURIComponent(mensaje)}`;
+        window.open('https://wa.me/528441755146?text=' + texto, '_blank');
+    });
+</script>
+</body>
+</html>
